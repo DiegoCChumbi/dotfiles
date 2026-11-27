@@ -1,0 +1,10 @@
+gui:
+  mouseEvents: false
+git:
+  autoFetch: false
+  diffRenderers:
+    - colorArg: always
+      command: delta --dark --paging=never
+os:
+  edit: '[ -z "$NVIM" ] && nvim -- {{filename}} || nvim --server "$NVIM" --remote-send ''<C-\><C-n>:close<CR>:edit {{filename}}<CR>'''
+  editAtLine: '[ -z "$NVIM" ] && nvim +{{line}} -- {{filename}} || nvim --server "$NVIM" --remote-send ''<C-\><C-n>:close<CR>:edit +{{line}} {{filename}}<CR>'''
