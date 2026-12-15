@@ -119,6 +119,29 @@ end, { desc = "Git blame line popup" })
 map("n", "<leader>gB", function()
 	require("gitsigns").blame()
 end, { desc = "Git blame buffer" })
+map("n", "<leader>gD", function()
+	local ft = vim.bo.filetype
+	require("gitsigns").diffthis(nil, nil, function()
+		vim.schedule(function()
+			for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+				if vim.wo[w].diff then
+					vim.wo[w].wrap = true
+					local buf = vim.api.nvim_win_get_buf(w)
+					if ft ~= "" and vim.bo[buf].filetype ~= ft then
+						vim.bo[buf].filetype = ft
+						vim.bo[buf].syntax = ft
+					end
+					if ft ~= "" and not vim.treesitter.highlighter.active[buf] then
+						local lang = vim.treesitter.language.get_lang(ft)
+						if lang then
+							pcall(vim.treesitter.start, buf, lang)
+						end
+					end
+				end
+			end
+		end)
+	end)
+end, { desc = "Git diffthis (with wrap)" })
 map("n", "<leader>go", function()
 	local line = vim.fn.line(".")
 	local file = vim.fn.expand("%:p")

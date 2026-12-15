@@ -57,8 +57,7 @@ opt.ttimeoutlen = 0
 opt.splitbelow = true
 opt.splitright = true
 
-opt.foldmethod = "expr"
-opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldmethod = "indent"
 opt.foldlevel = 99
 
 require("vim._core.ui2").enable({
