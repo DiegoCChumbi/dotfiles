@@ -9,8 +9,24 @@ require("oil").setup({
 	view_options = {
 		show_hidden = true,
 	},
+	win_options = {
+		cursorline = true,
+		signcolumn = "yes:2",
+	},
 	float = {
-		max_width = 200,
+		padding = 4,
+		max_width = 0.8,
+		max_height = 0.75,
+		border = "rounded",
+		preview_split = "right",
+	},
+	confirmation = {
+		border = "rounded",
+	},
+	progress = {
+		border = "rounded",
+	},
+	keymaps_help = {
 		border = "rounded",
 	},
 	lsp_file_methods = {

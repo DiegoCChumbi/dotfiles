@@ -1,5 +1,9 @@
 require("cyberdream").setup({
 	transparent = true,
+	highlights = {
+		FloatBorder = { fg = "#5ea1ff", bg = "NONE" },
+		FloatTitle = { fg = "#5ef1ff", bg = "NONE", bold = true },
+	},
 })
 vim.cmd.colorscheme("cyberdream")
 

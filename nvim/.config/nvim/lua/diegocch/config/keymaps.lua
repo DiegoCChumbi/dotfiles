@@ -18,6 +18,8 @@ map("n", "<C-a>", "gg<S-v>G", { desc = "Select all" })
 map("n", "te", "<cmd>tabedit<cr>", { desc = "New tab" })
 map("n", "<Tab>", "<cmd>tabnext<cr>", { desc = "Next tab" })
 map("n", "<S-Tab>", "<cmd>tabprevious<cr>", { desc = "Previous tab" })
+map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
+map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })
 
 map("n", "<leader>ss", "<cmd>split<cr>", { desc = "Horizontal split" })
 map("n", "<leader>sv", "<cmd>vsplit<cr>", { desc = "Vertical split" })
@@ -31,6 +33,8 @@ map("n", "<leader>sk", "<C-w>k", { desc = "Move to top window" })
 map("n", "<leader>sl", "<C-w>l", { desc = "Move to right window" })
 
 map("n", "<C-m>", "<C-i>", { desc = "Jump forward in jumplist" })
+map({ "n", "x", "o" }, "[", "{", { nowait = true, desc = "Previous blank line" })
+map({ "n", "x", "o" }, "]", "}", { nowait = true, desc = "Next blank line" })
 
 map("n", "<leader>o", function()
 	local row = vim.api.nvim_win_get_cursor(0)[1]

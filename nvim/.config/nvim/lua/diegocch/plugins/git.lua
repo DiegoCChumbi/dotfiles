@@ -8,7 +8,7 @@ require("gitblame").setup({
 require("mini.diff").setup()
 require("codediff").setup({
 	diff = {
-		compact = true,
+		compact = false,
 		compact_context_lines = 8,
 		compact_sync_folds = true,
 	},
@@ -18,6 +18,12 @@ require("codediff").setup({
 		auto_open_on_cursor = true,
 		line_stats = {
 			enabled = true,
+		},
+	},
+	keymaps = {
+		view = {
+			toggle_explorer = "<leader>e",
+			focus_explorer = "<leader>b",
 		},
 	},
 })
