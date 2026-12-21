@@ -69,4 +69,4 @@ map("n", "<leader>j", Diegocch.agent.open_manifest, { desc = "Open project manif
 
 map("n", "<A-r>", Diegocch.playwright.run_nearest, { desc = "Run Playwright test under cursor" })
 map({ "n", "t" }, "<A-t>", Diegocch.playwright.toggle, { desc = "Toggle floating terminal" })
-map("n", "<A-o>", Diegocch.playwright.show_report, { desc = "Open Playwright HTML report" })
+map({ "n", "t" }, "<A-o>", Diegocch.playwright.show_report, { desc = "Open Playwright HTML report" })
