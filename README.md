@@ -72,3 +72,18 @@ nvim
   ```bash
   cd ~/dotfiles && stow -D -t ~ tmux
   ```
+
+---
+
+## Windows
+
+`stow` no existe en Windows. Usa una junction para enlazar la config de nvim (no requiere admin):
+
+```powershell
+Move-Item $env:LOCALAPPDATA\nvim $env:LOCALAPPDATA\nvim.bak
+New-Item -ItemType Junction -Path $env:LOCALAPPDATA\nvim -Target $env:USERPROFILE\dotfiles\nvim\.config\nvim
+```
+
+- `lua/diegocch/machine.lua` (ignorado por git) define los lenguajes activos por máquina, p. ej. `return { langs = { "ts", "lua" } }`. Sin ese archivo se activan todos.
+- `treesitter.lua` solo compila parsers si hay `tree-sitter` CLI y un compilador C; si no, usa los parsers incluidos en Neovim.
+- Dentro de VS Code (`vim.g.vscode`) se carga solo `lua/diegocch/vscode.lua`.

@@ -1,5 +1,10 @@
 vim.loader.enable()
 
+if vim.g.vscode then
+	require("diegocch.vscode")
+	return
+end
+
 Diegocch = require("diegocch.utils")
 
 require("diegocch.config.options")

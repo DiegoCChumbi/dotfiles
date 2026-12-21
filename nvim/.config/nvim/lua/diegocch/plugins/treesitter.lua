@@ -33,8 +33,14 @@ local parsers = {
 	"printf",
 }
 
+-- nvim-treesitter (main) compiles parsers: needs the tree-sitter CLI and a C compiler.
+-- Without them, fall back to the parsers bundled with Neovim (c, lua, vim, vimdoc, query, markdown).
+local can_build = vim.fn.executable("tree-sitter") == 1
+	and (vim.fn.executable("gcc") == 1 or vim.fn.executable("cc") == 1 or vim.fn.executable("clang") == 1
+		or vim.fn.executable("zig") == 1 or vim.fn.executable("cl") == 1)
+
 local ok, ts = pcall(require, "nvim-treesitter")
-if ok and ts.install then
+if can_build and ok and ts.install then
 	ts.install(parsers)
 end
 
