@@ -3,7 +3,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 	callback = function(ev)
 		local name = ev.data and ev.data.spec and ev.data.spec.name
 		local kind = ev.data and ev.data.kind
-		if name == "nvim-treesitter" and (kind == "install" or kind == "update") then
+		if name == "nvim-treesitter" and (kind == "install" or kind == "update") and vim.fn.executable("tree-sitter") == 1 then
 			if not ev.data.active then
 				vim.cmd.packadd("nvim-treesitter")
 			end
@@ -31,6 +31,8 @@ vim.pack.add({
 	"https://github.com/neovim/nvim-lspconfig",
 	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1") },
 	"https://github.com/nvim-mini/mini.pairs",
+	"https://github.com/nvim-mini/mini.ai",
+	"https://github.com/kylechui/nvim-surround",
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/lewis6991/gitsigns.nvim",
 	"https://github.com/f-person/git-blame.nvim",
@@ -41,6 +43,7 @@ vim.pack.add({
 
 require("diegocch.plugins.ui")
 require("diegocch.plugins.editor")
+require("diegocch.plugins.textobjects")
 require("diegocch.plugins.treesitter")
 require("diegocch.plugins.lsp")
 require("diegocch.plugins.completion")

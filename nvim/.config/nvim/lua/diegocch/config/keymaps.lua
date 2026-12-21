@@ -66,3 +66,7 @@ map("n", "<leader>yf", Diegocch.agent.copy_relative_path, { desc = "Copy relativ
 map("n", "<leader>yp", Diegocch.agent.copy_absolute_path, { desc = "Copy absolute path with line" })
 map("v", "<leader>cc", Diegocch.agent.copy_visual_block, { desc = "Copy selection as Markdown block" })
 map("n", "<leader>j", Diegocch.agent.open_manifest, { desc = "Open project manifest" })
+
+map("n", "<A-r>", Diegocch.playwright.run_nearest, { desc = "Run Playwright test under cursor" })
+map({ "n", "t" }, "<A-t>", Diegocch.playwright.toggle, { desc = "Toggle floating terminal" })
+map({ "n", "t" }, "<A-o>", Diegocch.playwright.show_report, { desc = "Open Playwright HTML report" })
